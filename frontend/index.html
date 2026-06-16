@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Architect - Premium ATS-Friendly Resume Builder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- main stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg-gradient"></div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <i data-lucide="layers" class="logo-icon animate-pulse"></i>
+          <h1>Resume <span>Architect</span></h1>
+        </div>
+        <p class="subtitle">Craft a premium, ATS-optimized resume in minutes</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+        <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active" onsubmit="handleEmailAuth(event, 'login')">
+        <div class="form-group">
+          <label for="login-email"><i data-lucide="mail"></i> Email Address</label>
+          <input type="email" id="login-email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password"><i data-lucide="lock"></i> Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-primary w-full">
+          <span>Sign In</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form" onsubmit="handleEmailAuth(event, 'register')">
+        <div class="form-group">
+          <label for="register-name"><i data-lucide="user"></i> Full Name</label>
+          <input type="text" id="register-name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="register-email"><i data-lucide="mail"></i> Email Address</label>
+          <input type="email" id="register-email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="register-password"><i data-lucide="lock"></i> Password</label>
+          <input type="password" id="register-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-primary w-full">
+          <span>Create Account</span>
+          <i data-lucide="user-plus"></i>
+        </button>
+      </form>
+
+      <div class="auth-divider">
+        <span>or continue with</span>
+      </div>
+
+      <!-- Google Sign In Simulation Button -->
+      <button class="btn-google w-full" onclick="handleGoogleAuthSim()">
+        <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        <span>Google Account</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TEMPLATE SELECTOR ONBOARDING SCREEN -->
+  <div id="template-select-screen" class="template-select-screen hidden">
+    <div class="gallery-bg-gradient"></div>
+    <div class="gallery-container">
+      <div class="gallery-header">
+        <h2>Choose Your Start Canvas</h2>
+        <p>Select a professionally crafted template to begin. You can change this later at any time.</p>
+      </div>
+      <div class="template-grid">
+        <!-- Card 1 -->
+        <div class="template-card" onclick="selectInitialTemplate('ats-clean')">
+          <div class="card-preview ats-clean-thumb">
+            <div class="thumb-header"></div>
+            <div class="thumb-line"></div>
+            <div class="thumb-line"></div>
+          </div>
+          <div class="card-info">
+            <h3>ATS Clean</h3>
+            <span class="badge badge-success">Highly Recommended</span>
+            <p>Single column, standard layout. Optimized for parser compliance.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="template-card" onclick="selectInitialTemplate('modern-sidebar')">
+          <div class="card-preview modern-sidebar-thumb">
+            <div class="thumb-sidebar"></div>
+            <div class="thumb-content"></div>
+          </div>
+          <div class="card-info">
+            <h3>Modern Professional</h3>
+            <span class="badge badge-accent">Visual Impact</span>
+            <p>Two columns with a clean left sidebar for credentials.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="template-card" onclick="selectInitialTemplate('creative-tech')">
+          <div class="card-preview creative-tech-thumb">
+            <div class="thumb-banner"></div>
+            <div class="thumb-content"></div>
+          </div>
+          <div class="card-info">
+            <h3>Creative Tech</h3>
+            <span class="badge badge-warning">Tech Roles</span>
+            <p>Modern dark-accented header block and clear project grids.</p>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="template-card" onclick="selectInitialTemplate('executive-elite')">
+          <div class="card-preview executive-elite-thumb">
+            <div class="thumb-header-centered"></div>
+            <div class="thumb-line"></div>
+            <div class="thumb-line"></div>
+          </div>
+          <div class="card-info">
+            <h3>Executive Elite</h3>
+            <span class="badge badge-royal">Traditional</span>
+            <p>Elegant serif typography with horizontal lines for senior leadership.</p>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="template-card" onclick="selectInitialTemplate('elegant-minimalist')">
+          <div class="card-preview elegant-minimalist-thumb">
+            <div class="thumb-line-vertical"></div>
+            <div class="thumb-content"></div>
+          </div>
+          <div class="card-info">
+            <h3>Elegant Minimalist</h3>
+            <span class="badge badge-neutral">Minimal</span>
+            <p>Asymmetric design featuring a timeline and generous whitespaces.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD / BUILDER SCREEN -->
+  <div id="dashboard-screen" class="dashboard-screen hidden">
+    <!-- TOP NAVIGATION -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <i data-lucide="layers" class="logo-icon"></i>
+          <h1>Resume <span>Architect</span></h1>
+        </div>
+        <div class="autosave-status">
+          <i data-lucide="cloud-check" class="cloud-icon"></i>
+          <span id="save-status">Saved locally</span>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <!-- Controls -->
+        <div class="control-group">
+          <label for="template-select"><i data-lucide="layout"></i> Template</label>
+          <select id="template-select" onchange="changeTemplate()">
+            <option value="ats-clean">ATS Clean (Highly Rec.)</option>
+            <option value="modern-sidebar">Modern Professional</option>
+            <option value="creative-tech">Creative Tech</option>
+            <option value="executive-elite">Executive Elite</option>
+            <option value="elegant-minimalist">Elegant Minimalist</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="font-select"><i data-lucide="type"></i> Font</label>
+          <select id="font-select" onchange="changeFont()">
+            <option value="var(--font-body)">Inter (Sans)</option>
+            <option value="'EB Garamond', serif">Garamond (Serif)</option>
+            <option value="'Lora', serif">Lora (Serif)</option>
+            <option value="'Outfit', sans-serif">Outfit (Display)</option>
+            <option value="'Arial', sans-serif">Arial (Sans)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="align-select"><i data-lucide="align-left"></i> Header Align</label>
+          <select id="align-select" onchange="changeAlignment()">
+            <option value="center">Center</option>
+            <option value="left">Left</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="desc-align-select"><i data-lucide="align-justify"></i> Detail Align</label>
+          <select id="desc-align-select" onchange="changeDescAlignment()">
+            <option value="left">Left</option>
+            <option value="justify">Justify</option>
+            <option value="center">Center</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label><i data-lucide="palette"></i> Accent</label>
+          <div class="color-picker">
+            <button class="color-btn active" style="background: #2563eb;" onclick="changeAccentColor('#2563eb', this)"></button>
+            <button class="color-btn" style="background: #0d9488;" onclick="changeAccentColor('#0d9488', this)"></button>
+            <button class="color-btn" style="background: #7c3aed;" onclick="changeAccentColor('#7c3aed', this)"></button>
+            <button class="color-btn" style="background: #e11d48;" onclick="changeAccentColor('#e11d48', this)"></button>
+            <button class="color-btn" style="background: #27272a;" onclick="changeAccentColor('#27272a', this)"></button>
+          </div>
+        </div>
+
+        <button class="btn-download" onclick="exportToPDF()">
+          <i data-lucide="download"></i>
+          <span>Download PDF</span>
+        </button>
+
+        <div class="user-menu">
+          <div class="user-info">
+            <span id="user-display-name">Loading...</span>
+            <span id="user-display-email" class="user-email"></span>
+          </div>
+          <button class="btn-icon-logout" onclick="handleLogout()" title="Log Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="app-workspace">
+      <!-- LEFT PANEL: FORM INPUTS -->
+      <section class="editor-panel">
+        <!-- Dashboard Navigation Tabs -->
+        <div class="editor-tabs">
+          <button class="editor-tab active" onclick="switchEditorTab('personal')">
+            <i data-lucide="user"></i><span>Personal</span>
+          </button>
+          <button class="editor-tab" onclick="switchEditorTab('experience')">
+            <i data-lucide="briefcase"></i><span>Experience</span>
+          </button>
+          <button class="editor-tab" onclick="switchEditorTab('education')">
+            <i data-lucide="graduation-cap"></i><span>Education</span>
+          </button>
+          <button class="editor-tab" onclick="switchEditorTab('skills')">
+            <i data-lucide="code"></i><span>Skills</span>
+          </button>
+          <button class="editor-tab" onclick="switchEditorTab('projects')">
+            <i data-lucide="folder-git-2"></i><span>Projects</span>
+          </button>
+        </div>
+
+        <div class="editor-content-container">
+          <!-- 1. PERSONAL DETAILS -->
+          <div id="panel-personal" class="panel-content active">
+            <h2>Personal Information</h2>
+            <p class="panel-desc">Your contact details and a summary of your professional background.</p>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="input-fullname">Full Name</label>
+                <input type="text" id="input-fullname" placeholder="e.g. Jane Doe" oninput="updatePreview()">
+              </div>
+              <div class="form-group col-6">
+                <label for="input-jobtitle">Job Title / Target Role</label>
+                <input type="text" id="input-jobtitle" placeholder="e.g. Senior Software Engineer" oninput="updatePreview()">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="input-email">Email Address</label>
+                <input type="email" id="input-email" placeholder="e.g. jane.doe@gmail.com" oninput="updatePreview()">
+              </div>
+              <div class="form-group col-6">
+                <label for="input-phone">Phone Number</label>
+                <input type="tel" id="input-phone" placeholder="e.g. +1 (555) 019-2834" oninput="updatePreview()">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="input-location">Location</label>
+                <input type="text" id="input-location" placeholder="e.g. San Francisco, CA" oninput="updatePreview()">
+              </div>
+              <div class="form-group col-6">
+                <label for="input-website">Website / Portfolio</label>
+                <input type="text" id="input-website" placeholder="e.g. janedoe.dev" oninput="updatePreview()">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-12">
+                <label for="input-linkedin">LinkedIn Profile Link</label>
+                <input type="text" id="input-linkedin" placeholder="e.g. linkedin.com/in/janedoe" oninput="updatePreview()">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="input-summary">Professional Summary</label>
+              <textarea id="input-summary" rows="5" placeholder="Write a brief overview of your skills, achievements, and career goals..." oninput="updatePreview()"></textarea>
+            </div>
+          </div>
+
+          <!-- 2. WORK EXPERIENCE -->
+          <div id="panel-experience" class="panel-content">
+            <div class="panel-header-row">
+              <div>
+                <h2>Work Experience</h2>
+                <p class="panel-desc">Add your relevant work history. List in reverse chronological order.</p>
+              </div>
+              <button class="btn-add-item" onclick="addExperienceItem()">
+                <i data-lucide="plus"></i> Add
+              </button>
+            </div>
+            <div id="experience-list" class="dynamic-items-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- 3. EDUCATION -->
+          <div id="panel-education" class="panel-content">
+            <div class="panel-header-row">
+              <div>
+                <h2>Education</h2>
+                <p class="panel-desc">Details of your academic degrees and educational certifications.</p>
+              </div>
+              <button class="btn-add-item" onclick="addEducationItem()">
+                <i data-lucide="plus"></i> Add
+              </button>
+            </div>
+            <div id="education-list" class="dynamic-items-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- 4. SKILLS & KEYWORDS -->
+          <div id="panel-skills" class="panel-content">
+            <h2>Professional Skills</h2>
+            <p class="panel-desc">Enter skills (comma-separated). These are highly critical for matching ATS keyword scans.</p>
+            
+            <div class="form-group">
+              <label for="input-skills">Skills (Comma-separated)</label>
+              <textarea id="input-skills" rows="4" placeholder="e.g. JavaScript, React, Node.js, SQL, REST APIs, Git, Agile, Project Management" oninput="updatePreview()"></textarea>
+              <small class="help-text">Type skills separated by commas. They will automatically render as tags in the template.</small>
+            </div>
+
+            <div class="skills-category-helper">
+              <h4>Quick Add Suggestions</h4>
+              <div class="helper-tags">
+                <span class="helper-tag" onclick="quickAddSkill('React')">+ React</span>
+                <span class="helper-tag" onclick="quickAddSkill('Node.js')">+ Node.js</span>
+                <span class="helper-tag" onclick="quickAddSkill('Python')">+ Python</span>
+                <span class="helper-tag" onclick="quickAddSkill('SQL')">+ SQL</span>
+                <span class="helper-tag" onclick="quickAddSkill('AWS')">+ AWS</span>
+                <span class="helper-tag" onclick="quickAddSkill('Project Management')">+ Project Management</span>
+                <span class="helper-tag" onclick="quickAddSkill('Docker')">+ Docker</span>
+                <span class="helper-tag" onclick="quickAddSkill('TypeScript')">+ TypeScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. PROJECTS -->
+          <div id="panel-projects" class="panel-content">
+            <div class="panel-header-row">
+              <div>
+                <h2>Personal & Professional Projects</h2>
+                <p class="panel-desc">Showcase your best projects, including tech stack, links, and details.</p>
+              </div>
+              <button class="btn-add-item" onclick="addProjectItem()">
+                <i data-lucide="plus"></i> Add
+              </button>
+            </div>
+            <div id="projects-list" class="dynamic-items-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: PREVIEW & ATS ANALYZER (TABBED) -->
+      <section class="preview-panel">
+        <div class="preview-nav-tabs">
+          <button id="tab-preview-live" class="preview-tab active" onclick="switchPreviewTab('live')">
+            <i data-lucide="eye"></i> Live Preview
+          </button>
+          <button id="tab-preview-ats" class="preview-tab" onclick="switchPreviewTab('ats')">
+            <i data-lucide="shield-check"></i> ATS Optimizer
+          </button>
+        </div>
+
+        <div class="preview-content-container">
+          <!-- LIVE PREVIEW PANE -->
+          <div id="pane-live-preview" class="pane-content active">
+            <div class="preview-sheet-wrapper">
+              <div id="resume-preview-sheet" class="resume-sheet ats-clean">
+                <!-- Resume template dynamically injected here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ATS OPTIMIZER PANE -->
+          <div id="pane-ats-optimizer" class="pane-content">
+            <div class="ats-optimizer-layout">
+              <!-- Left side: Job description input & keywords -->
+              <div class="ats-input-section">
+                <h3>Target Job Description</h3>
+                <p class="section-desc">Paste the job description you are targeting. We will analyze the requirements and match your resume.</p>
+                
+                <div class="form-group">
+                  <label for="ats-job-title">Target Job Title</label>
+                  <input type="text" id="ats-job-title" placeholder="e.g. Senior Software Engineer" oninput="runAtsAnalyzer()">
+                </div>
+                
+                <div class="form-group">
+                  <label for="ats-job-desc">Job Description Text</label>
+                  <textarea id="ats-job-desc" rows="12" placeholder="Paste the job description requirements and responsibilities here..." oninput="runAtsAnalyzer()"></textarea>
+                </div>
+              </div>
+
+              <!-- Suggestion Engine -->
+              <div class="ats-suggestions-card">
+                <h3>ATS Content Optimizer</h3>
+                <p class="section-desc">Generate optimized, professional rewrites containing missing keywords to boost your ATS match score instantly.</p>
+                
+                <div class="suggestion-controls">
+                  <div class="form-group">
+                    <label for="suggest-section-select">Select Section to Optimize</label>
+                    <select id="suggest-section-select" onchange="updateAtsSuggestions()">
+                      <option value="summary">Professional Summary</option>
+                      <option value="experience-0">Work Experience (Role 1)</option>
+                      <option value="experience-1">Work Experience (Role 2)</option>
+                      <option value="projects-0">Project 1 Details</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="suggestion-comparison">
+                  <div class="comparison-box original">
+                    <h4>Current Text</h4>
+                    <div id="suggest-original-text" class="text-display">Select a section to analyze...</div>
+                  </div>
+                  <div class="comparison-box optimized">
+                    <h4>ATS Friendly Suggestion</h4>
+                    <div id="suggest-optimized-text" class="text-display font-medium">Suggestions will show here once you enter job details...</div>
+                  </div>
+                </div>
+                
+                <button id="btn-apply-suggestion" class="btn-primary w-full" onclick="applyAtsSuggestion()">
+                  <i data-lucide="sparkles"></i>
+                  <span>Inject Optimized Content to Form</span>
+                </button>
+              </div>
+
+              <!-- Right side: Score and recommendations -->
+              <div class="ats-scoring-section">
+                <div class="ats-score-card">
+                  <h4>ATS Match Score</h4>
+                  <div class="score-circle-container">
+                    <svg class="score-circle-svg" viewBox="0 0 100 100">
+                      <circle class="score-circle-bg" cx="50" cy="50" r="40"></circle>
+                      <circle id="score-circle-fill" class="score-circle-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                    </svg>
+                    <div id="score-value" class="score-value">0%</div>
+                  </div>
+                  <p id="score-message" class="score-message">Paste a job description to get analyzed</p>
+                </div>
+
+                <div class="ats-checklist-card">
+                  <h4>ATS Best Practices Checklist</h4>
+                  <ul class="checklist-list">
+                    <li id="chk-standard-headings"><i data-lucide="check-circle" class="chk-icon success"></i> <span class="chk-text">Standard Headings (Experience, Education)</span></li>
+                    <li id="chk-contact-info"><i data-lucide="check-circle" class="chk-icon success"></i> <span class="chk-text">Contact Details Complete</span></li>
+                    <li id="chk-no-tables"><i data-lucide="check-circle" class="chk-icon success"></i> <span class="chk-text">Clean Parser-Friendly Structure</span></li>
+                    <li id="chk-template-style"><i data-lucide="circle-dashed" class="chk-icon warning"></i> <span class="chk-text">ATS Template Selected</span></li>
+                    <li id="chk-keyword-density"><i data-lucide="circle-dashed" class="chk-icon danger"></i> <span class="chk-text">Keyword Density (> 60%)</span></li>
+                  </ul>
+                </div>
+
+                <div class="ats-keywords-card">
+                  <h4>Keywords Analysis</h4>
+                  <div class="keyword-legend">
+                    <span class="legend-item"><span class="legend-color matched"></span> Matched</span>
+                    <span class="legend-item"><span class="legend-color missing"></span> Missing</span>
+                  </div>
+                  <div id="ats-keywords-list" class="keywords-flex-list">
+                    <!-- Loaded dynamically -->
+                    <p class="empty-keywords-msg">No keywords found. Paste job description above.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
