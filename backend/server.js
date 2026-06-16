@@ -8,7 +8,7 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'resume-architect-secret-key-12345';
-const DB_PATH = path.join(__dirname, 'database.db');
+const DB_PATH = process.env.DATABASE_PATH || path.join(__dirname, 'database.db');
 
 // Middleware
 app.use(cors());
